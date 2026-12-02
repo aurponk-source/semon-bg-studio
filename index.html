@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Semon BG Studio — remove image backgrounds privately in your browser and download transparent PNGs.">
+  <title>Semon BG Studio — Free Background Remover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#283449;--muted:#9aa8bd;--text:#f5f7fb;--cyan:#54e1d2;--blue:#6c8cff;--danger:#ff7b86}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#162849 0,transparent 42%),radial-gradient(ellipse at 90% 15%,#17233b 0,transparent 35%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.5px;font-size:20px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#08111d;font-size:19px;font-weight:900;box-shadow:0 8px 30px #54e1d233}
+    .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:8px 12px}
+    main{padding:66px 0 56px}.hero{text-align:center;max-width:760px;margin:0 auto 34px}.eyebrow{color:var(--cyan);font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}.hero h1{font:700 clamp(38px,6vw,62px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-2.6px;margin:17px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#9bb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 auto;max-width:600px}
+    .workspace{max-width:900px;margin:auto;background:linear-gradient(145deg,#131d2e,#0f1726);border:1px solid #ffffff17;border-radius:24px;padding:22px;box-shadow:0 30px 90px #0006}
+    .drop{border:1.5px dashed #53627a;border-radius:18px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;transition:.2s;background:linear-gradient(135deg,#ffffff05,#ffffff01);cursor:pointer}
+    .drop.drag{border-color:var(--cyan);background:#54e1d20c}.upload-icon{width:62px;height:62px;border-radius:19px;background:#54e1d21a;color:var(--cyan);display:grid;place-items:center;font-size:28px;margin-bottom:17px}.drop h2{font:600 21px "Space Grotesk",sans-serif;margin:0 0 8px}.drop p{color:var(--muted);font-size:13px;margin:0 0 18px}.btn{border:0;border-radius:12px;padding:12px 19px;background:linear-gradient(100deg,var(--cyan),#8ea7ff);color:#07111c;font-weight:800;font-size:14px;cursor:pointer;transition:transform .15s,opacity .15s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#202c40;color:#eaf0fa;border:1px solid #34435a}.tiny{font-size:11px;color:#8291a8;margin-top:14px}
+    input[type=file]{display:none}.editor{display:none}.editor.show{display:block}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 18px}.filename{font-size:13px;color:#c5d0e0;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap}.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.preview-card{background:#0a111e;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.preview-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:12px;color:#c7d2e2;border-bottom:1px solid #ffffff10}.pill{font-size:10px;color:var(--cyan);background:#54e1d214;padding:5px 8px;border-radius:20px}.preview-area{height:330px;display:grid;place-items:center;padding:12px;background-color:#0d1523;background-image:linear-gradient(45deg,#1b2637 25%,transparent 25%),linear-gradient(-45deg,#1b2637 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2637 75%),linear-gradient(-45deg,transparent 75%,#1b2637 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+    .preview-area img{max-width:100%;max-height:305px;object-fit:contain;display:block}.empty-result{color:#75849b;font-size:13px;text-align:center;padding:20px}.progress-wrap{display:none;margin:18px 2px 2px}.progress-wrap.show{display:block}.progress-line{height:7px;border-radius:10px;background:#26344a;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:10px;transition:width .2s}.status{display:flex;justify-content:space-between;color:#a9b6c9;font-size:12px;margin-bottom:9px;gap:12px}.error{display:none;color:#ffabb1;background:#ff7b8612;border:1px solid #ff7b8635;padding:12px 14px;border-radius:12px;font-size:13px;margin-top:14px;line-height:1.5}.error.show{display:block}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:22px auto 0}.feature{padding:17px;border:1px solid #ffffff12;border-radius:15px;background:#ffffff05}.feature b{font-size:13px;display:block;margin-bottom:6px}.feature span{font-size:12px;line-height:1.55;color:var(--muted)}.feature-icon{font-size:18px;margin-bottom:10px}.foot{text-align:center;color:#74839a;font-size:11px;padding:34px 0 25px}.foot strong{color:#a9b7cc}
+    @media(max-width:650px){.top{height:70px}.tag{display:none}main{padding:48px 0 35px}.workspace{padding:12px;border-radius:19px}.drop{min-height:230px;padding:20px 12px}.preview-grid{grid-template-columns:1fr}.preview-area{height:270px}.preview-area img{max-height:245px}.features{grid-template-columns:1fr}.hero h1{letter-spacing:-1.7px}.toolbar{align-items:flex-start}.actions{width:100%}.actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <div class="brand"><div class="mark">S</div><span>SEMON <span style="color:var(--cyan)">BG STUDIO</span></span></div>
+    <div class="tag">BG0 AI engine · No account required</div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Free AI background remover</div>
+      <h1>Remove backgrounds.<br><span>Keep what matters.</span></h1>
+      <p>Turn your photos into clean transparent PNGs in a few clicks. Your image is processed on your device — no upload to our server.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Choose an image">
+        <div class="upload-icon">⇧</div>
+        <h2>Drop your image here</h2>
+        <p>or choose a file from your device</p>
+        <button class="btn" id="chooseBtn" type="button">Choose Image</button>
+        <div class="tiny">JPG · PNG · WEBP · Large images supported (device memory dependent)</div>
+      </div>
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+
+      <div class="editor" id="editor">
+        <div class="toolbar">
+          <div class="filename" id="fileName">Selected image</div>
+          <div class="actions">
+            <button class="btn secondary" id="resetBtn" type="button">Choose another</button>
+            <button class="btn" id="removeBtn" type="button">✦ Remove Background</button>
+            <button class="btn" id="downloadBtn" type="button" disabled>↓ Download PNG</button>
+          </div>
+        </div>
+        <div class="preview-grid">
+          <div class="preview-card">
+            <div class="preview-head"><span>Original image</span><span class="pill">INPUT</span></div>
+            <div class="preview-area"><img id="originalPreview" alt="Original uploaded image"></div>
+          </div>
+          <div class="preview-card">
+            <div class="preview-head"><span>Transparent result</span><span class="pill">PNG</span></div>
+            <div class="preview-area" id="resultArea"><div class="empty-result">Your background-free image will appear here.</div></div>
+          </div>
+        </div>
+        <div class="progress-wrap" id="progressWrap">
+          <div class="status"><span id="statusText">Preparing AI model…</span><span id="percentText">0%</span></div>
+          <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="error" id="errorBox" role="alert"></div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature"><div class="feature-icon">🔒</div><b>Private by design</b><span>Images are processed locally in your browser, not uploaded to a Semon server.</span></div>
+      <div class="feature"><div class="feature-icon">✦</div><b>AI-powered cutout</b><span>BG0 uses BiRefNet with WebGPU acceleration and a WebAssembly fallback where supported.</span></div>
+      <div class="feature"><div class="feature-icon">⬇</div><b>Transparent PNG</b><span>Download your result with transparency for design, product photos and content.</span></div>
+    </section>
+    <footer class="foot">© <span id="year"></span> <strong>SEMON BG STUDIO</strong> · Made for creators</footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
